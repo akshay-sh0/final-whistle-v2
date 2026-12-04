@@ -39,7 +39,7 @@ The objective was to understand the complete delivery process well enough to exp
 - Individual club records, win rate, and W/D/L distribution
 - Responsive desktop and mobile layouts
 - Swipe navigation between sections on mobile devices
-- Standings refreshed every four hours
+- Standings and fixtures refreshed daily at 06:00 UTC
 - Visible timestamp showing when the data was last updated
 - Automated verification that the live site contains data from the latest deployment
 
@@ -119,19 +119,20 @@ Checking for the results file prevents a false successful pipeline where no test
 
 ### Website Deployment
 
-The website pipeline runs after relevant changes are merged and on a four-hour schedule.
+The website pipeline runs after relevant changes are merged into `main` and once
+every day at 06:00 UTC. The scheduled trigger uses `always: true`, so it runs
+even when no code has changed and keeps the published football data current.
 
 It:
 
-1. Installs the Python application.
-2. Retrieves Premier League and La Liga standings and match schedules.
-3. Generates static JSON files for standings, upcoming fixtures, recent form, and an update timestamp.
-4. Confirms that all expected website and data files exist.
-5. Validates the generated JSON.
-6. Retrieves the Static Web App deployment token securely.
-7. Deploys the website.
-8. Performs a live smoke test.
-9. Confirms that the live standings and fixture timestamps match the current pipeline run.
+1. Retrieves Premier League and La Liga standings and match schedules.
+2. Generates static JSON files for standings, upcoming fixtures, recent form, and an update timestamp.
+3. Confirms that all expected website and data files exist.
+4. Validates the generated JSON.
+5. Retrieves the Static Web App deployment token securely.
+6. Deploys the website.
+7. Performs a live smoke test.
+8. Confirms that the live standings and fixture timestamps match the current pipeline run.
 
 The final timestamp comparison prevents an old or cached deployment from being reported as successful. The check retries briefly while Azure completes deployment propagation.
 
